@@ -54,7 +54,7 @@ class SemanticAnalyzer:
         if node is None:
             return VOID
     
-        method = getattr(self, f"_visit_{type(node).__name__}", None)
+        method = getattr(visitors, f"_visit_{type(node).__name__}", None)
     
         if method is None:
             result = visitors._generic_visit(self, node)
